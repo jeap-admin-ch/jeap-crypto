@@ -5,8 +5,6 @@ import com.amazon.corretto.crypto.provider.SelfTestStatus;
 
 import java.security.GeneralSecurityException;
 
-import static java.nio.charset.StandardCharsets.UTF_8;
-
 public final class CryptoException extends RuntimeException {
     private CryptoException(String message) {
         super(message);
@@ -79,17 +77,28 @@ public final class CryptoException extends RuntimeException {
         return new CryptoException("Missing wrapping key reference");
     }
 
+    /**
+     * @param keyLocation Not included in the message, as it has not been validated
+     */
+    @SuppressWarnings({"unused", "java:S1172"})
     public static CryptoException badKeyReferenceType(String keyLocation, String kmsType) {
-        return new CryptoException(
-                "Key location %s has the wrong type/prefix for %s".formatted(keyLocation, kmsType));
+        return new CryptoException("Key location has the wrong type/prefix for %s".formatted(kmsType));
+    }
+
+    public static CryptoException invalidKeyReference(String kmsType) {
+        return new CryptoException("Key reference is not a valid reference for %s".formatted(kmsType));
     }
 
     public static CryptoException unknownKeyId(KeyId keyId) {
         return new CryptoException("Key id '%s' is unknown".formatted(keyId.id()));
     }
 
+    /**
+     * @param keyProviderIdBytes Not included in the message, as it has not been validated
+     */
+    @SuppressWarnings({"unused", "java:S1172"})
     public static CryptoException unknownProviderId(byte[] keyProviderIdBytes) {
-        return new CryptoException("Key provider '%s' is unknown".formatted(new String(keyProviderIdBytes, UTF_8)));
+        return new CryptoException("Key provider is unknown");
     }
 
     public static CryptoException badDataKeyFormatIdentifier(int dataFormatId) {

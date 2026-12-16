@@ -67,8 +67,8 @@ public class VaultKeyManagementService implements KeyManagementService {
 
     @Override
     public byte[] decryptDataKey(KeyReference wrappingKeyReference, EncryptedDataKey dataKey) {
+        VaultKeyLocation vaultKeyLocation = VaultKeyLocation.fromKeyReference(wrappingKeyReference);
         try {
-            VaultKeyLocation vaultKeyLocation = VaultKeyLocation.fromKeyReference(wrappingKeyReference);
             VaultEncryptedDataKey versionedDataKey = (VaultEncryptedDataKey) dataKey;
             byte[] plaintext = decryptDataKeyUsingVault(vaultKeyLocation, versionedDataKey);
             cryptoMetricsService.countKeyUsedForDecryption(wrappingKeyReference);

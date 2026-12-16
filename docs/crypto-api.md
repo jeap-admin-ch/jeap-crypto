@@ -79,6 +79,10 @@ byte[] container = keyReferenceCryptoService.encrypt(plaintext, vaultKey);
 byte[] plaintext = keyReferenceCryptoService.decrypt(container);
 ```
 
+For Vault, the secret-engine path consists of one or more segments separated by a single `/`. A single
+leading `/` is ignored. The segments and the key name may contain letters, digits, `_`, `-` and `.`. The
+path and the key name are each limited to 512 characters. Other references are rejected with a `CryptoException`.
+
 > Storing the key reference adds a few bytes per container (for Vault roughly 30+ bytes, depending on
 > the secret-engine path and key name length). AWS KMS always uses the multi-key format that includes
 > the reference.
